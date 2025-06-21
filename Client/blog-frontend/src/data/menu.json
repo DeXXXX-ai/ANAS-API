@@ -1,0 +1,9 @@
+{
+  "items": [
+    { "id": 1, "name": "Ribeye Steak", "description": "Juicy, marbled, grilled to perfection.", "price": 29.99, "bestseller": true },
+    { "id": 2, "name": "Filet Mignon", "description": "Tenderloin cut, melt-in-your-mouth texture.", "price": 34.99, "bestseller": true },
+    { "id": 3, "name": "Sirloin", "description": "Lean, flavorful, classic favorite.", "price": 24.99, "bestseller": false },
+    { "id": 4, "name": "Grilled Salmon", "description": "Fresh salmon, lemon butter sauce.", "price": 22.99, "bestseller": false },
+    { "id": 5, "name": "Caesar Salad", "description": "Crisp romaine, parmesan, house dressing.", "price": 9.99, "bestseller": false }
+  ]
+}

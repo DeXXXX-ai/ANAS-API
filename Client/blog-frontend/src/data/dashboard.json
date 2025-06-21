@@ -1,0 +1,5 @@
+{
+  "inventory": { "stocked": 120, "lowStock": 5 },
+  "staff": { "avgOrdersPerHour": 18, "topPerformer": "Maria G." },
+  "analytics": { "todaysOrders": 87, "revenue": 2450.50 }
+}

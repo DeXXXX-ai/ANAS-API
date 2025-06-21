@@ -1,0 +1,567 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap');
+
+body, html {
+  font-family: 'Inter', 'Segoe UI', 'Roboto', Arial, sans-serif;
+  background: #f6f8fa;
+  color: #222;
+  margin: 0;
+  padding: 0;
+}
+
+.menu-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 24px;
+  justify-content: center;
+}
+.menu-card {
+  background: #fff;
+  color: #222;
+  border-radius: 12px;
+  padding: 28px 24px;
+  min-width: 240px;
+  max-width: 320px;
+  box-shadow: 0 2px 12px rgba(139,0,0,0.10);
+  border: 1px solid #f3eaea;
+  position: relative;
+  transition: box-shadow 0.2s, transform 0.2s;
+}
+.menu-card:hover {
+  box-shadow: 0 4px 20px rgba(183,28,28,0.18);
+  transform: translateY(-4px) scale(1.02);
+}
+.menu-meta {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-top: 16px;
+}
+.bestseller {
+  background: #b71c1c;
+  color: #fff;
+  padding: 2px 10px;
+  border-radius: 4px;
+  font-size: 0.92em;
+  margin-left: 10px;
+  letter-spacing: 0.5px;
+}
+.container {
+  background: #fff !important;
+  color: #222 !important;
+  border-radius: 12px;
+  padding: 40px 24px;
+  margin-top: 32px;
+  box-shadow: 0 2px 12px rgba(30,42,70,0.07);
+  max-width: 1100px;
+  margin-left: auto;
+  margin-right: auto;
+}
+h1, h2 {
+  color: #1a237e;
+  font-family: 'Segoe UI', 'Roboto', Arial, sans-serif;
+  font-weight: 700;
+  letter-spacing: 0.5px;
+}
+.menu-hero {
+  background: linear-gradient(90deg, #2d2d2d 60%, #b71c1c 100%);
+  color: #fff;
+  padding: 48px 32px 32px 32px;
+  border-radius: 18px;
+  margin-bottom: 36px;
+  box-shadow: 0 4px 24px rgba(0,0,0,0.13);
+  text-align: center;
+}
+.menu-title {
+  font-size: 2.7rem;
+  font-weight: 700;
+  letter-spacing: 1.5px;
+  margin-bottom: 10px;
+}
+.menu-subtitle {
+  font-size: 1.25rem;
+  color: #ffe0b2;
+  margin-bottom: 0;
+}
+.menu-section {
+  margin-bottom: 38px;
+}
+.menu-section-title {
+  font-size: 2rem;
+  font-weight: 600;
+  color: #1976d2;
+  margin-bottom: 18px;
+  letter-spacing: 1px;
+}
+.menu-list-exotic {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 28px;
+  justify-content: flex-start;
+}
+.menu-card-exotic {
+  background: #fff;
+  border-radius: 16px;
+  box-shadow: 0 2px 16px rgba(183,28,28,0.08), 0 1.5px 6px rgba(0,0,0,0.04);
+  padding: 28px 22px 22px 22px;
+  min-width: 320px;
+  max-width: 350px;
+  flex: 1 1 320px;
+  display: flex;
+  flex-direction: column;
+  transition: transform 0.18s, box-shadow 0.18s;
+  border: 1.5px solid #f5f5f5;
+  position: relative;
+}
+.menu-card-exotic:hover {
+  transform: translateY(-6px) scale(1.025);
+  box-shadow: 0 8px 32px rgba(183,28,28,0.13), 0 2px 8px rgba(0,0,0,0.08);
+  border-color: #b71c1c33;
+}
+.menu-card-content {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.menu-item-name {
+  font-size: 1.25rem;
+  font-weight: 600;
+  color: #222;
+  margin-bottom: 2px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.menu-item-desc {
+  color: #555;
+  font-size: 1.05rem;
+  margin-bottom: 0;
+}
+.menu-meta {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-top: 4px;
+}
+.menu-price {
+  font-size: 1.15rem;
+  font-weight: 600;
+  color: #1976d2;
+}
+.friday-badge {
+  background: #ffb300;
+  color: #fff;
+  font-size: 0.85rem;
+  font-weight: 600;
+  border-radius: 8px;
+  padding: 2px 10px;
+  margin-left: 8px;
+  letter-spacing: 0.5px;
+  box-shadow: 0 1px 4px #ffb30033;
+}
+.ultra-exotic-badge {
+  background: linear-gradient(90deg, #b71c1c 60%, #ffd700 100%);
+  color: #fff;
+  font-size: 0.85rem;
+  font-weight: 700;
+  border-radius: 8px;
+  padding: 2px 12px;
+  margin-left: 8px;
+  letter-spacing: 0.7px;
+  box-shadow: 0 1px 6px #ffd70033;
+  text-shadow: 0 1px 2px #b71c1c55;
+}
+.bestseller {
+  background: #b71c1c;
+  color: #fff;
+  font-size: 0.8rem;
+  font-weight: 600;
+  border-radius: 7px;
+  padding: 2px 8px;
+  margin-left: 10px;
+  letter-spacing: 0.5px;
+  box-shadow: 0 1px 4px #b71c1c33;
+}
+.btn, .primary-btn, .add-to-cart-btn, .order-btn {
+  background: linear-gradient(90deg, #1976d2 60%, #1a237e 100%);
+  color: #fff;
+  border: none;
+  border-radius: 8px;
+  padding: 10px 28px;
+  font-size: 1.05rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background 0.18s, box-shadow 0.18s;
+  box-shadow: 0 1px 6px #1976d222;
+  margin-top: 8px;
+}
+.btn:disabled, .primary-btn:disabled, .order-btn:disabled {
+  background: #eee;
+  color: #bbb;
+  cursor: not-allowed;
+}
+.btn:not(:disabled):hover, .primary-btn:not(:disabled):hover, .add-to-cart-btn:hover, .order-btn:not(:disabled):hover {
+  background: linear-gradient(90deg, #1a237e 60%, #1976d2 100%);
+  box-shadow: 0 2px 12px #1976d233;
+}
+.cart-section {
+  background: #fff;
+  border-radius: 16px;
+  box-shadow: 0 2px 16px rgba(45,45,45,0.08), 0 1.5px 6px rgba(0,0,0,0.04);
+  padding: 28px 22px 22px 22px;
+  margin-top: 48px;
+  max-width: 700px;
+  margin-left: auto;
+  margin-right: auto;
+}
+.cart-section h2 {
+  font-size: 1.5rem;
+  color: #1976d2;
+  margin-bottom: 18px;
+}
+.cart-empty {
+  color: #888;
+  font-size: 1.1rem;
+  margin-bottom: 12px;
+}
+.cart-table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-bottom: 16px;
+}
+.cart-table th, .cart-table td {
+  padding: 10px 8px;
+  text-align: center;
+  border-bottom: 1px solid #eee;
+}
+.cart-table th {
+  background: #f5f5f5;
+  color: #1976d2;
+  font-weight: 700;
+  font-size: 1rem;
+}
+.cart-table td button {
+  background: #f5f5f5;
+  border: none;
+  border-radius: 5px;
+  padding: 2px 8px;
+  font-size: 1rem;
+  cursor: pointer;
+  margin: 0 2px;
+  color: #1976d2;
+  font-weight: 700;
+  transition: background 0.15s;
+}
+.cart-table td button:hover {
+  background: #ffe0e0;
+}
+.cart-total-row {
+  display: flex;
+  justify-content: flex-end;
+  align-items: center;
+  gap: 12px;
+  font-size: 1.15rem;
+  font-weight: 600;
+  margin-bottom: 12px;
+}
+.cart-total-label {
+  color: #222;
+}
+.cart-total-value {
+  color: #1976d2;
+}
+.order-btn {
+  background: linear-gradient(90deg, #1976d2 60%, #1a237e 100%);
+  color: #fff;
+  border: none;
+  border-radius: 8px;
+  padding: 10px 32px;
+  font-size: 1.1rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background 0.18s, box-shadow 0.18s;
+  box-shadow: 0 1px 6px #1976d222;
+  margin-top: 8px;
+}
+.order-btn:disabled {
+  background: #eee;
+  color: #bbb;
+  cursor: not-allowed;
+}
+.order-btn:not(:disabled):hover {
+  background: linear-gradient(90deg, #1a237e 60%, #1976d2 100%);
+  box-shadow: 0 2px 12px #1976d233;
+}
+.order-msg {
+  margin-top: 14px;
+  color: #388e3c;
+  font-weight: 600;
+  font-size: 1.1rem;
+  text-align: center;
+}
+
+/* MANAGER PAGES STYLES */
+.manager-table {
+  width: 100%;
+  border-collapse: separate;
+  border-spacing: 0;
+  background: #fff;
+  border-radius: 14px;
+  box-shadow: 0 2px 16px rgba(45,45,45,0.08), 0 1.5px 6px rgba(0,0,0,0.04);
+  overflow: hidden;
+  margin-bottom: 32px;
+}
+.manager-table th {
+  background: #1976d2;
+  color: #fff;
+  font-weight: 700;
+  font-size: 1.08rem;
+  padding: 14px 10px;
+  border-bottom: 2px solid #f5f5f5;
+  text-align: left;
+}
+.manager-table td {
+  padding: 12px 10px;
+  font-size: 1.05rem;
+  border-bottom: 1px solid #f5f5f5;
+  background: #fff;
+}
+.manager-table tr:nth-child(even) td {
+  background: #faf7f7;
+}
+.manager-table tr:hover td {
+  background: #ffe0e0;
+  transition: background 0.18s;
+}
+.manager-table td .status-available {
+  background: #43a047;
+  color: #fff;
+  border-radius: 7px;
+  padding: 2px 10px;
+  font-size: 0.95em;
+  font-weight: 600;
+  margin-left: 6px;
+}
+.manager-table td .status-out {
+  background: #b71c1c;
+  color: #fff;
+  border-radius: 7px;
+  padding: 2px 10px;
+  font-size: 0.95em;
+  font-weight: 600;
+  margin-left: 6px;
+}
+.manager-table td .role-badge {
+  display: inline-block;
+  border-radius: 8px;
+  padding: 2px 10px;
+  font-size: 0.93em;
+  font-weight: 600;
+  margin-left: 6px;
+  color: #fff;
+}
+.manager-table td .role-Server { background: #b71c1c; }
+.manager-table td .role-Chef { background: #388e3c; }
+.manager-table td .role-Host { background: #1976d2; }
+.manager-table td .role-Sous { background: #ffb300; color: #222; }
+.manager-table td .role-Bartender { background: #6d4c41; }
+.manager-table td .role-Hostess { background: #e57373; }
+.manager-table td .role-Manager { background: #6a1b9a; }
+.manager-table td .role-Dishwasher { background: #607d8b; }
+.manager-table td .role-LineCook { background: #ffa726; color: #222; }
+
+/* Order Reports Info Cards */
+.order-summary {
+  display: flex;
+  gap: 32px;
+  margin-bottom: 22px;
+  justify-content: flex-start;
+  flex-wrap: wrap;
+}
+.order-summary > div {
+  background: #faf7f7;
+  border-radius: 12px;
+  box-shadow: 0 1px 6px #b71c1c11;
+  padding: 18px 32px;
+  font-size: 1.25rem;
+  font-weight: 700;
+  color: #1976d2;
+  min-width: 220px;
+  text-align: center;
+}
+
+/* Supplier Contacts Cards */
+.supplier-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 28px;
+  margin-bottom: 32px;
+}
+.supplier-card {
+  background: #fff;
+  border-radius: 14px;
+  box-shadow: 0 2px 16px rgba(45,45,45,0.08), 0 1.5px 6px rgba(0,0,0,0.04);
+  border: 1.5px solid #f5f5f5;
+  padding: 24px 28px;
+  min-width: 280px;
+  max-width: 340px;
+  flex: 1 1 280px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  position: relative;
+}
+.supplier-card h3 {
+  font-size: 1.18rem;
+  color: #1976d2;
+  margin-bottom: 6px;
+}
+.supplier-contact-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 1.05rem;
+  color: #333;
+}
+.supplier-contact-row .icon {
+  font-size: 1.1em;
+  margin-right: 4px;
+}
+
+@media (max-width: 900px) {
+  .supplier-list {
+    flex-direction: column;
+    align-items: center;
+  }
+  .supplier-card {
+    min-width: 90vw;
+    max-width: 98vw;
+  }
+  .container {
+    padding: 18px 4vw;
+  }
+}
+@media (max-width: 600px) {
+  .menu-hero {
+    padding: 24px 8px 18px 8px;
+  }
+  .menu-title {
+    font-size: 2rem;
+  }
+  .menu-section-title {
+    font-size: 1.3rem;
+  }
+  .cart-section {
+    padding: 14px 4px 12px 4px;
+  }
+  .container {
+    padding: 8px 2vw;
+  }
+}
+
+/* Sticky header (navbar) */
+.navbar {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  background: #fff;
+  box-shadow: 0 2px 12px rgba(30,42,70,0.07);
+  padding: 0 0 0 0;
+}
+
+.nav-links a, .nav-links button {
+  color: #1a237e;
+  font-weight: 600;
+  text-decoration: none;
+  margin: 0 18px;
+  padding: 8px 0;
+  border: none;
+  background: none;
+  transition: color 0.18s, filter 0.18s;
+  font-family: 'Inter', 'Segoe UI', 'Roboto', Arial, sans-serif;
+}
+.nav-links a:hover, .nav-links button:hover {
+  color: #1976d2;
+  filter: brightness(1.15);
+  text-shadow: 0 2px 8px #1976d233;
+}
+.logo {
+  font-family: 'Inter', 'Segoe UI', 'Roboto', Arial, sans-serif;
+  font-weight: 800;
+  font-size: 2.1rem;
+  background: linear-gradient(90deg, #1976d2 60%, #1a237e 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  text-fill-color: transparent;
+  text-shadow: 0 2px 8px rgba(25,118,210,0.18);
+  transition: filter 0.18s, text-shadow 0.18s;
+}
+.logo:hover {
+  filter: brightness(1.15);
+  text-shadow: 0 0 16px #1976d2cc;
+}
+
+/* ADMIN PAGES STYLES */
+.admin-table {
+  width: 100%;
+  border-collapse: separate;
+  border-spacing: 0;
+  background: #fff;
+  border-radius: 14px;
+  box-shadow: 0 2px 16px rgba(45,45,45,0.08), 0 1.5px 6px rgba(0,0,0,0.04);
+  overflow: hidden;
+  margin-bottom: 32px;
+}
+.admin-table th {
+  background: #1976d2;
+  color: #fff;
+  font-weight: 700;
+  font-size: 1.08rem;
+  padding: 14px 10px;
+  border-bottom: 2px solid #b71c1c;
+  text-align: left;
+}
+.admin-table td {
+  padding: 12px 10px;
+  font-size: 1.05rem;
+  border-bottom: 1px solid #f5f5f5;
+  background: #fff;
+  vertical-align: middle;
+}
+.admin-table tr:nth-child(even) td {
+  background: #faf7f7;
+}
+.admin-table tr:hover td {
+  background: #ffe0e0;
+  transition: background 0.18s;
+}
+.role-badge.admin-role {
+  background: #b71c1c;
+  color: #fff;
+  font-weight: 700;
+  border-radius: 8px;
+  padding: 2px 12px;
+  margin-left: 0;
+}
+.role-badge.manager-role {
+  background: #1976d2;
+  color: #fff;
+  font-weight: 600;
+  border-radius: 8px;
+  padding: 2px 12px;
+  margin-left: 0;
+}
+.role-badge.user-role {
+  background: #888;
+  color: #fff;
+  font-weight: 500;
+  border-radius: 8px;
+  padding: 2px 12px;
+  margin-left: 0;
+}
+@media (max-width: 600px) {
+  .admin-table th, .admin-table td {
+    padding: 8px 4px;
+    font-size: 0.98rem;
+  }
+}

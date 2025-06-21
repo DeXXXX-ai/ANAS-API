@@ -1,0 +1,12 @@
+{
+  "reports": [
+    { "id": 1, "title": "Bestsellers This Month", "summary": "Ribeye Steak and Filet Mignon are top sellers, driving 60% of revenue.", "date": "2025-06-01" },
+    { "id": 2, "title": "Customer Satisfaction", "summary": "Average rating: 4.8/5. Most praised: staff friendliness and food quality.", "date": "2025-06-01" },
+    { "id": 3, "title": "Inventory Turnover", "summary": "Inventory turnover improved by 15% after MIS upgrade.", "date": "2025-06-01" }
+  ],
+  "testimonials": [
+    "Best steakhouse in town! The online reservation was seamless.",
+    "Love the live dashboard and quick service.",
+    "Impressed by the staff efficiency and ethical data practices."
+  ]
+}
