@@ -18,11 +18,6 @@ const Reservation: React.FC = () => {
   const [success, setSuccess] = useState(false);
   const [error, setError] = useState('');
 
-  const validateEmail = (email: string) => {
-    // Simple email regex
-    return /^\S+@\S+\.\S+$/.test(email);
-  };
-
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     setError('');
@@ -31,10 +26,6 @@ const Reservation: React.FC = () => {
     // Validate all required fields
     if (!email || !date || !time || !guests || !branch) {
       setError('All fields are required.');
-      return;
-    }
-    if (!validateEmail(email)) {
-      setError('Please enter a valid email address.');
       return;
     }
     if (guests < 1) {
@@ -60,9 +51,7 @@ const Reservation: React.FC = () => {
     } catch (err: any) {
       // Show backend error if available
       if (err.response && err.response.data && err.response.data.message) {
-        setError('Backend: ' + err.response.data.message);
-      } else if (err.message) {
-        setError('Error: ' + err.message);
+        setError(err.response.data.message);
       } else {
         setError('Failed to submit reservation.');
       }
@@ -85,13 +74,13 @@ const Reservation: React.FC = () => {
             <option key={idx} value={b}>{b}</option>
           ))}
         </select>
-        {/* <input
+        <input
           type="text"
           placeholder="Your Name"
           value={name}
           onChange={e => setName(e.target.value)}
           required
-        /> */}
+        />
         <input
           type="date"
           value={date}
@@ -124,7 +113,7 @@ const Reservation: React.FC = () => {
         <button type="submit">Book Now</button>
       </form>
       {success && (
-        <div className="success">Reservation submitted! (Demo only)</div>
+        <div className="success">Reservation submitted!</div>
       )}
       {error && <div className="error">{error}</div>}
     </div>

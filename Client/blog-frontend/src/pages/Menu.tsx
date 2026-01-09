@@ -120,44 +120,91 @@ function getGuestId() {
 
 const Menu: React.FC = () => {
   const { user } = useContext(AuthContext);
-  const [cart, setCart] = useState<CartItem[]>([]);
+  const [cart, setCart] = useState<CartItem[]>(() => {
+    if (user) {
+      const stored = localStorage.getItem(`cart_${user.username}`);
+      return stored ? JSON.parse(stored) : [];
+    } else {
+      const stored = localStorage.getItem('cart');
+      return stored ? JSON.parse(stored) : [];
+    }
+  });
   const [orderMsg, setOrderMsg] = useState<string | null>(null);
   const [email, setEmail] = useState<string>("");
   const [orderId, setOrderId] = useState<string | null>(null);
   const [orderStatus, setOrderStatus] = useState<string | null>(null);
   const [selectedBranch, setSelectedBranch] = useState<string>(branches[0]);
-  const [showBranchModal, setShowBranchModal] = useState(false);
 
-  // Helper to get the correct cart key
-  const getCartKey = () => (user ? `cart_${user.username}` : 'cart');
-
-  // On mount and when user changes, transfer guest cart to user cart if logging in, or restore guest cart if logging out
+  // Save cart to localStorage on change
   useEffect(() => {
     if (user) {
-      // If logging in and guest cart exists, transfer it to user cart
-      const guestCart = localStorage.getItem('cart');
-      const userCartKey = `cart_${user.username}`;
-      if (guestCart) {
-        localStorage.setItem(userCartKey, guestCart);
-        setCart(JSON.parse(guestCart));
-        // Remove guest cart only after state is set
-        setTimeout(() => localStorage.removeItem('cart'), 0);
-      } else {
-        // Otherwise, load user cart
-        const userCart = localStorage.getItem(userCartKey);
-        setCart(userCart ? JSON.parse(userCart) : []);
-      }
+      localStorage.setItem(`cart_${user.username}` , JSON.stringify(cart));
     } else {
-      // If logging out or guest, load guest cart
-      const guestCart = localStorage.getItem('cart');
-      setCart(guestCart ? JSON.parse(guestCart) : []);
+      localStorage.setItem('cart', JSON.stringify(cart));
     }
+  }, [cart, user]);
+
+  // Clear cart from localStorage on page refresh (if not logged in)
+  useEffect(() => {
+    if (!user) {
+      window.addEventListener('beforeunload', () => {
+        localStorage.removeItem('cart');
+      });
+      localStorage.removeItem('cart');
+      setCart([]);
+    } else {
+      // On login, load user's cart
+      const stored = localStorage.getItem(`cart_${user.username}`);
+      setCart(stored ? JSON.parse(stored) : []);
+    }
+    return () => {
+      window.removeEventListener('beforeunload', () => {
+        localStorage.removeItem('cart');
+      });
+    };
   }, [user]);
 
-  // Save cart to correct localStorage key on change
+  // On login, merge guest cart with user cart (only run once, not on every render)
   useEffect(() => {
-    localStorage.setItem(getCartKey(), JSON.stringify(cart));
-  }, [cart, user]);
+    if (user) {
+      let merged = false;
+      // Prevent merging multiple times in a session
+      if (!sessionStorage.getItem('cart_merged')) {
+        const guestCart = localStorage.getItem('cart');
+        const userCart = localStorage.getItem(`cart_${user.username}`);
+        let mergedCart: CartItem[] = [];
+        if (guestCart) {
+          const guestItems: CartItem[] = JSON.parse(guestCart);
+          if (userCart) {
+            const userItems: CartItem[] = JSON.parse(userCart);
+            const map = new Map<number, CartItem>();
+            userItems.forEach(item => map.set(item.id, { ...item }));
+            guestItems.forEach(item => {
+              if (map.has(item.id)) {
+                map.set(item.id, { ...item, quantity: map.get(item.id)!.quantity + item.quantity });
+              } else {
+                map.set(item.id, { ...item });
+              }
+            });
+            mergedCart = Array.from(map.values());
+          } else {
+            mergedCart = guestItems;
+          }
+          localStorage.setItem(`cart_${user.username}`, JSON.stringify(mergedCart));
+          localStorage.removeItem('cart');
+          setCart(mergedCart);
+          merged = true;
+        } else if (userCart) {
+          setCart(JSON.parse(userCart));
+        } else {
+          setCart([]);
+        }
+        if (merged) sessionStorage.setItem('cart_merged', '1');
+      }
+    } else {
+      sessionStorage.removeItem('cart_merged');
+    }
+  }, [user]);
 
   const addToCart = (item: { id: number; name: string; price: number }) => {
     setCart(prev => {
@@ -187,7 +234,7 @@ const Menu: React.FC = () => {
       return;
     }
     if (!selectedBranch) {
-      setShowBranchModal(true);
+      setOrderMsg('Please select a branch.');
       return;
     }
     if (cart.length === 0) {
@@ -201,7 +248,12 @@ const Menu: React.FC = () => {
     setCart([]);
     setEmail("");
     setOrderStatus('Preparing');
-    localStorage.removeItem(getCartKey());
+    if (user) {
+      localStorage.removeItem(`cart_${user.username}`);
+    } else {
+      localStorage.removeItem('cart');
+    }
+    // Simulate status updates
     setTimeout(() => setOrderStatus('Cooking'), 4000);
     setTimeout(() => setOrderStatus('Ready for Pickup'), 9000);
     setTimeout(() => setOrderStatus('Completed'), 14000);
@@ -367,7 +419,7 @@ const Menu: React.FC = () => {
           {!user ? (
             <>
               <div className="cart-empty" style={{color:'#b71c1c', fontWeight:600, textAlign:'center', marginBottom:16}}>
-                Please <a href={`/login?redirect=${encodeURIComponent(window.location.pathname)}`} style={{color:'#1976d2', textDecoration:'underline'}}>log in</a> to place an order.
+                Please <a href="/login" style={{color:'#1976d2', textDecoration:'underline'}}>log in</a> to place an order.
               </div>
               {cart.length > 0 && (
                 <div style={{background:'#f6f8fa', borderRadius:10, padding:16, marginBottom:12, boxShadow:'0 1px 6px #1976d222'}}>
@@ -409,7 +461,7 @@ const Menu: React.FC = () => {
                   value={email}
                   onChange={e => {
                     setEmail(e.target.value);
-                    setOrderMsg(null);
+                    setOrderMsg(null); // Clear error message on any change
                     localStorage.setItem('order_email', e.target.value);
                   }}
                   placeholder="Enter your email to receive your order confirmation"
